@@ -1,18 +1,43 @@
-.project-status {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+.import-panel {
+  max-width: 1120px;
+  margin: 16px auto 24px;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: 4px;
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px 32px;
 }
-
-.eyebrow {
-  color: #657178;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.import-panel h2 { font-size: 1.5rem; margin: 2px 0 12px; }
+.import-panel p { font-size: .92rem; line-height: 1.5; margin: 0 0 6px; }
+.import-eyebrow { color: var(--red); font-size: .7rem !important; font-weight: 800; letter-spacing: .12em; }
+.import-note { color: var(--muted); }
+.import-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 190px; }
+.import-actions input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.file-button, .import-actions a, .import-actions button {
+  display: block;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 10px 14px;
+  background: var(--panel-alt);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
 }
-
-h1 {
-  margin: 0.5rem 0 1rem;
-  font-size: clamp(2rem, 6vw, 4rem);
+.file-button { background: var(--red); border-color: var(--red); color: #fffdfa; font-weight: 800; }
+.file-button:hover, .import-actions a:hover, .import-actions button:hover { filter: brightness(.96); }
+.import-actions:focus-within .file-button { outline: 3px solid #e7b1a8; outline-offset: 2px; }
+.import-message { grid-column: 1 / -1; color: var(--red); }
+.load-state { max-width: 1120px; margin: 20px auto; padding: 18px 24px; color: var(--text); }
+.load-state.error { color: var(--red); }
+.empty-award { color: var(--muted); font-size: .8rem; margin: 4px 0; }
+@media (max-width: 650px) {
+  .import-panel { margin: 12px; padding: 18px; grid-template-columns: 1fr; }
+  .import-actions { min-width: 0; }
 }

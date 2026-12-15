@@ -1,0 +1,47 @@
+@media (max-width: 720px) {
+  .scoring-page { padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); }
+  .scoring-header { flex-direction: row; align-items: center; margin-bottom: 12px; gap: 8px; }
+  .scoring-header .eyebrow { display: none; }
+  .scoring-header h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  .scoring-header p, .scoring-header a { font-size: .7rem; }
+  .rule-picker { gap: 8px; margin-bottom: 0; }
+  .rule-picker button { font-size: .9rem; min-height: 48px; }
+  .rule-details, .rule-description { margin-bottom: 8px; }
+  .scoring-layout { display: flex; flex-direction: column; gap: 8px; }
+  .score-panel { display: contents; }
+  .total { order: 1; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
+  .total strong { display: inline; font-size: 2.4rem; margin-left: 12px; }
+  .total > span { font-size: .85rem; }
+  .total p { font-size: .7rem; }
+  .last-hit { order: 2; width: 100%; margin: 0; min-height: 0; padding: 6px; font-size: .8rem; }
+  .board-panel { order: 0; width: 100%; padding: 4px; border-radius: 4px; }
+  .board-help { font-size: .7rem; margin: 4px 0 6px; }
+  .action-area { order: 3; width: 100%; background: var(--bg); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .controls { grid-template-columns: 1fr 1fr; gap: 6px; }
+  button.miss { grid-column: auto; }
+  .controls button { font-size: .8rem; min-height: 52px; }
+  .next-round { min-height: 54px; margin-bottom: 8px; }
+  .round-message { font-size: .8rem; margin-bottom: 8px; }
+  .history { order: 5; width: 100%; margin-top: 12px; }
+  .note { order: 6; margin-top: 8px; }
+}
+@media (hover: none) { svg path:hover, .bull:hover { filter: none; } }
+
+@media (max-width: 720px) {
+  .scoring-header > div > p { display: none; }
+  .rule-details { margin: 0 0 4px; }
+  .rule-details summary { padding: 4px 0; font-size: .7rem; }
+  .total { padding: 8px; }
+  .current-throws { margin-top: 4px; gap: 6px; }
+  .current-throws span { padding: 3px; }
+  .action-area { padding-top: 4px; }
+}
+
+@media (max-width: 720px) {
+  .scoring-header { display: none; }
+  .scoring-page:has(.player-setup) .scoring-header { display: flex; }
+  .scoring-page { padding-top: 6px; }
+  .rule-details { margin: 0; }
+  .game-rule-label { padding-right: 0; }
+  .rule-details:not([open]) summary { font-size: .65rem; }
+}

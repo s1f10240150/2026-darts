@@ -1,0 +1,54 @@
+
+.topic-title { background:transparent; border:0; padding:10px 0; }
+.topic-body { padding:14px 0 4px; }
+.topic-body li { font-weight:500; line-height:1.8; margin:0 0 12px; }
+.topic-body li[data-tone=step] { font-weight:800; font-size:17px; color:var(--text); margin:22px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--line); }
+.topic-body li[data-tone=step]:first-child { margin-top:0; }
+.topic-body li[data-tone=warning] { border:0; background:transparent; color:var(--text); padding:0; font-weight:600; border-radius:0; }
+.topic-body li[data-tone=action] { border:0; background:transparent; padding:0; }
+.topic-body li[data-tone=note] { font-size:14px; color:var(--muted); line-height:1.7; }
+@media(max-width:750px) { .topic-body { padding:12px 0 4px; } .topic-body li { font-size:16px; margin-bottom:10px; } .topic-body li[data-tone=step] { font-size:16px; } .topic-body li[data-tone=note] { font-size:14px; } }
+
+.topic[data-game=cu] .topic-title { border:0; background:transparent; color:#2e6146; }
+.topic[data-game=bb] .topic-title { border:0; background:transparent; color:#8c402b; }
+.section-tabs button[data-game=cu] { color:var(--green); border-color:var(--green); }
+.section-tabs button[data-game=bb] { color:var(--red); border-color:var(--red); }
+.section-tabs button[data-game=cu].selected { background:var(--green); color:#fffaf2; }
+.section-tabs button[data-game=bb].selected { background:var(--red); color:#fffaf2; }
+
+.cu-instructions { margin:0; width:100%; min-width:0; }
+.cu-screen { display:block; position:relative; width:100%; }
+.cu-screen img { display:block; width:100%; height:auto; }
+.cu-target { position:absolute; border:3px solid #245c49; border-radius:3px; box-shadow:0 0 0 2px #fffaf2; }
+.cu-target b { position:absolute; left:-3px; bottom:100%; background:#245c49; color:#fff; font:700 11px Arial,sans-serif; padding:4px; white-space:nowrap; }
+.cu-practice { left:33.7%; top:69%; width:10%; height:18%; }
+.cu-countup { left:14.5%; top:26.7%; width:21%; height:37.5%; }
+.cu-instructions figcaption { font-size:14px; line-height:1.7; margin-top:12px; color:var(--muted); }
+
+.replacement-option { display:block; white-space:nowrap; } .replacement-or { display:block; color:var(--muted); font-size:14px; font-weight:500; margin:5px 0; }
+
+.gift-alternative { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); font-size:14px; line-height:1.7; font-weight:500; } .gift-alternative small { display:block; color:var(--muted); font-size:14px; }
+
+.gift-alternative>span { white-space:pre-line; }
+.stock-escalation { margin:10px 0 0; padding:10px 0; border:0; background:transparent; color:var(--text); font-size:14px; line-height:1.7; font-weight:700; }
+.manual-table.kind-table { table-layout:fixed; }
+.manual-table.kind-table th:first-child { width:60px; text-align:center; }
+.manual-table.kind-table td:last-child { width:auto; text-align:left; line-height:1.6; }
+.manual-table.kind-table td:last-child { white-space:pre-line; }
+.manual-table.kind-table th,
+.manual-table.kind-table td,
+.manual-table.gift-table th,
+.manual-table.gift-table td,
+.manual-table.replacement-table th,
+.manual-table.replacement-table td { text-align:center; }
+.manual-table.kind-table td:last-child { text-align:center; }
+
+.manual-table.replacement-table { table-layout:fixed; } .manual-table.replacement-table th:first-child { width:110px; } .manual-table.replacement-table th:last-child, .manual-table.replacement-table td:last-child { width:auto; }
+
+.topic-body ul:has(> li[data-tone=warning]) { list-style:disc; padding-left:1.4em; }
+.topic-body li[data-tone=warning] { margin:0 0 16px; padding-left:4px; }
+.topic-body li[data-tone=warning]::marker { color:var(--red); }
+.topic[data-game] .topic-title { border:0; background:transparent; padding-inline:0; }
+
+.topic-body li[data-tone=note], .gift-alternative, .replacement-or, .cu-instructions figcaption { font-size:15px; font-weight:500; }
+.gift-alternative small { font-size:14px; font-weight:600; }

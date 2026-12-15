@@ -40,3 +40,19 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Private LAN sharing link
+/.lan-link-key
+
+# Internal delivery check state
+/.data/
+
+# Local output and operating configuration
+/dist-calculator
+/output
+/.pptx-work
+/.sites
+/sites
+/.openai
+.env
+.env.*

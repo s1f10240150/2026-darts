@@ -1,0 +1,49 @@
+
+.game-result { min-height: 65dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.result-eyebrow { color: var(--game-accent); font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+.game-result h2 { color: var(--text); font-size: 1.5rem; margin: 8px 0 20px; }
+.result-label { color: var(--muted); font-size: .8rem; letter-spacing: .04em; }
+.result-score { font-size: clamp(5rem, 20vw, 10rem); font-style: normal; font-weight: 700; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums;  }
+.result-score small { font-size: 1.2rem; color: var(--game-accent); font-style: normal; margin-left: 8px; }
+.result-caption { color: var(--muted); font-size: .75rem; letter-spacing: .04em; }
+.result-actions { width: 100%; max-width: 340px; display: grid; gap: 10px; margin-top: 24px; }
+.result-actions button { min-height: 54px; margin: 0; }
+
+.award-summary { width: 100%; margin-top: 20px; text-align: left; }
+.award-summary h2 { font-size: .85rem; color: var(--muted); letter-spacing: .04em; margin: 0 0 10px; }
+.award-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.award-counts > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .7rem; }
+.award-counts .earned { color: var(--yellow); border-color: var(--yellow); background: var(--panel-alt); }
+.award-counts strong { font-size: 1.15rem; white-space: nowrap; }
+.award-counts small { font-size: .65rem; margin-left: 4px; }
+.award-summary p { font-size: .7rem; line-height: 1.6; color: var(--muted); }
+.history-award { display: block; font-size: .6rem; color: var(--yellow); margin-top: 4px; }
+.game-result .award-summary { max-width: 440px; }
+
+.board-stage { position: relative; }
+.award-celebration { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px 16px; text-align: center; color: var(--text); border: 1px solid var(--line-strong); border-radius: 4px; background: var(--panel);   }
+.board-stage .award-celebration { position: absolute; inset: 8%; pointer-events: none; }
+.celebration-round { font-size: .7rem; letter-spacing: .04em; }
+.celebration-star { font-size: clamp(2rem, 7vw, 4rem); line-height: 1; }
+.celebration-title { font-size: clamp(1.5rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere;  }
+.celebration-score { font-size: clamp(3.5rem, 12vw, 6rem); font-weight: 700; line-height: 1.2; }
+.celebration-score small { font-size: 1rem; margin-left: 6px; }
+.celebration-caption { font-size: .75rem; color: var(--muted); }
+.game-result > .award-celebration { width: 100%; max-width: 440px; margin-top: 16px; }
+@media (max-width: 720px) { .board-stage .award-celebration { inset: 5%; gap: 8px; } .award-summary { order: 4; } }
+@media (prefers-reduced-motion: reduce) { .award-celebration {  } }
+
+.celebration-next { pointer-events: auto; width: 100%; max-width: 280px; margin: 8px 0 0; min-height: 48px; font-size: .85rem; }
+
+.award-celebration { border-top: 2px solid var(--game-accent); gap: 8px; padding: 16px; }
+.celebration-round { align-self: stretch; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--game-accent); font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+.celebration-label { font-size: .7rem; color: var(--muted); }
+.celebration-score { font-size: clamp(4rem, 15vw, 7rem); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1; }
+.celebration-score small { color: var(--muted); }
+.celebration-throws { display: flex; justify-content: center; width: 100%; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; }
+.celebration-throws > span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border-right: 1px solid var(--line); }
+.celebration-throws > span:last-child { border-right: 0; }
+.celebration-throws small { font-size: .6rem; color: var(--muted); }
+.celebration-throws strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.celebration-title { color: var(--yellow); font-size: clamp(1.1rem, 4vw, 2rem); padding: 4px 0; }
+@media (max-width: 720px) { .board-stage .award-celebration { inset: 4%; gap: 6px; } .celebration-next { margin-top: 4px; } }

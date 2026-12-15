@@ -1,0 +1,18 @@
+
+.ipad-topic .topic-body.has-image { display:flex; flex-direction:column; gap:14px; }
+.ipad-topic .topic-body>ul { width:100%; }
+.ipad-topic .topic-body li { background:none; border:0; padding:0; margin:0 0 8px; font-weight:500; font-size:16px; color:var(--text); }
+.ipad-topic .image-link { width:100%; }
+.ipad-topic .image-link img { max-height:none; width:100%; height:auto; border:0; border-radius:0; }
+.ipad-topic .image-pair { grid-template-columns:1fr; gap:20px; }
+.ipad-topic .image-pair .image-link img { width:100%; max-height:none; }
+.ipad-topic .image-pair figcaption { font-size:14px; }
+
+.ipad-topic { scroll-margin-top:12px; margin-bottom:24px; border-bottom:0; }
+.ipad-topic .game-branch { font-size:16px; margin:16px 0 0; padding:8px 0; border:0; color:var(--green); }
+.ipad-topic:first-child .topic-title { margin-bottom:0; padding-bottom:4px !important; color:#fff !important; border-left-color:#a9c7de; }
+.ipad-topic:first-child .game-branch { margin-top:0; padding-top:4px; }
+.ipad-topic[data-game=bb] .game-branch { border-color:var(--red); color:var(--red); }
+.ipad-topic[data-game=cu] .topic-title { background:transparent; border:0; color:var(--text); }
+
+.ipad-modes { grid-template-columns:repeat(2,minmax(0,1fr)); margin:10px 0; }

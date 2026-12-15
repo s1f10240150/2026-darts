@@ -1,15 +1,481 @@
-* {
-  box-sizing: border-box;
+@font-face {
+  font-family: "Scoreboard BIZ UDPGothic";
+  src: url("assets/fonts/BIZUDPGothic-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Scoreboard BIZ UDPGothic";
+  src: url("assets/fonts/BIZUDPGothic-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
 }
 
-html,
-body {
+:root {
+  --bg: #f5efe5;
+  --panel: #fffaf2;
+  --panel-alt: #eee2d2;
+  --line: #bda58f;
+  --line-strong: #795642;
+  --muted: #625047;
+  --text: #3d2922;
+  --green: #3f8060;
+  --red: #a85135;
+  --yellow: #9b6a3f;
+  --scoreboard-scale: 1;
+  --scoreboard-left: 0px;
+  --scoreboard-top: 0px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html {
   min-height: 100%;
+  background: var(--bg);
+  font-size: 18px;
+}
+html.manual-page { background: #1d486d; }
+html.manual-v2-page { background: #1d486d; }
+app-root {
+  position: relative;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+app-scoreboard {
+  position: absolute;
+  top: var(--scoreboard-top);
+  left: var(--scoreboard-left);
+  display: block;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--scoreboard-scale));
+  transform-origin: top left;
+}
+html.manual-page body,
+html.manual-page app-root { background: #1d486d; }
+html.manual-v2-page body,
+html.manual-v2-page app-root { background: #1d486d; }
+body {
   margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-feature-settings: "palt";
 }
 
-body {
-  color: #172126;
-  background: #f4f6f7;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+main {
+  width: 1920px;
+  max-width: none;
+  height: 1080px;
+  min-height: 1080px;
+  margin: 0;
+  padding: 18px 28px 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
 }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 0 10px;
+  border-bottom: 2px solid var(--text);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.event-title {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1.38rem, 2.2vw, 1.98rem);
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.event-title strong { color: var(--red); font-weight: 800; }
+.fullscreen-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 7px 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .77rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fullscreen-button:hover,
+.fullscreen-button:focus-visible { border-color: var(--red); color: var(--red); outline: 0; }
+.fullscreen-button span { font-size: 1.05rem; line-height: 1; }
+
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: 1.93rem; line-height: 1.1; margin-bottom: 0; }
+h2 { font-size: 1.43rem; line-height: 1.15; margin: 4px 0 0; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(235px, 1fr) minmax(195px, .9fr) minmax(195px, .9fr) minmax(285px, 1.25fr);
+  grid-template-areas: "latest cu bb awards";
+  gap: 14px;
+  min-height: 0;
+}
+.game, .latest, .awards {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.count-up { grid-area: cu; --accent: var(--green); }
+.big-bull { grid-area: bb; --accent: var(--red); }
+.awards { grid-area: awards; --accent: var(--yellow); }
+.latest {
+  grid-area: latest;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 9px;
+  border-top: 4px solid var(--line-strong);
+}
+.game { display: flex; flex-direction: column; }
+.game-header {
+  display: flex;
+  height: 88px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 16px 10px;
+  border-top: 4px solid var(--accent);
+}
+.game-heading { min-width: 0; }
+.game-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.game-title-line h2 { min-width: 0; }
+.game-code {
+  margin-top: 4px;
+  padding: 4px 6px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  border-radius: 3px;
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+}
+.eyebrow {
+  color: var(--accent);
+  letter-spacing: .12em;
+  font-size: .8rem;
+  font-weight: 800;
+}
+.top-label {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: .77rem;
+  white-space: nowrap;
+}
+.top-label strong { color: var(--muted); font-size: 1.05rem; }
+
+.columns, .rank-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 8px;
+}
+.columns {
+  padding: 7px 16px 6px;
+  background: var(--panel-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.columns span:last-child { text-align: center; }
+.columns span:first-child { padding-left: 6px; }
+.ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+  display: grid;
+  grid-template-rows: 1.15fr repeat(14, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.rank-row {
+  min-height: 0;
+  padding: 3px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row.first {
+  --rank-accent: #c99524;
+  background: #fbf4df;
+}
+.rank-row.second {
+  --rank-accent: #87909a;
+  background: #f0f2f4;
+}
+.rank-row.third {
+  --rank-accent: #ad744d;
+  background: #f7eee7;
+}
+.rank {
+  padding-left: 6px;
+  color: var(--muted);
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.first .rank,
+.second .rank,
+.third .rank { color: var(--rank-accent); }
+.player {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(.91rem, 1.05vw, 1.19rem);
+  font-weight: 700;
+}
+.score {
+  text-align: right;
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-size: clamp(1.32rem, 1.65vw, 1.98rem);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.latest h2 { margin: 2px 0 0; }
+.latest-sub {
+  order: -1;
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  font-weight: 800;
+}
+.latest-title-row {
+  display: flex;
+  height: 84px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 5px 9px;
+}
+.latest-count {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: .77rem;
+  white-space: nowrap;
+}
+.latest-count strong { color: var(--muted); font-size: 1.05rem; }
+.latest-columns, .latest li {
+  display: grid;
+  grid-template-columns: 34px 40px minmax(0, 1fr) 62px;
+  gap: 5px;
+  align-items: center;
+}
+.latest-columns {
+  margin: 0 -10px;
+  padding: 7px 15px 6px;
+  background: var(--panel-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .7rem;
+}
+.latest-columns span:nth-child(4) { text-align: right; }
+.latest ol {
+  list-style: none;
+  margin: 0 -10px;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
+}
+.latest li {
+  min-height: 0;
+  padding: 2px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.latest-rank {
+  color: var(--muted);
+  font-size: .7rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.game-tag {
+  padding: 4px 5px;
+  border-radius: 2px;
+  background: #e2f0e7;
+  color: var(--green);
+  font-size: .72rem;
+  font-weight: 800;
+  text-align: center;
+}
+.game-tag.bb { background: #f2dfd8; color: var(--red); }
+.latest-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(.81rem, .88vw, 1.02rem);
+  font-weight: 700;
+}
+.latest-score {
+  text-align: right;
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-size: clamp(1.08rem, 1.16vw, 1.38rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.awards {
+  display: flex;
+  flex-direction: column;
+  padding: 0 11px 12px;
+  border-top: 4px solid var(--yellow);
+}
+.awards-header {
+  display: flex;
+  height: 84px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 7px 13px;
+}
+.awards h2 { font-size: 1.43rem; margin-top: 4px; }
+.awards .eyebrow { color: var(--yellow); }
+.award-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+.award-block {
+  min-width: 0;
+  overflow: hidden;
+  padding: 11px 8px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+.low-ton-block { background: #fbf5e8; border-color: var(--line-strong); }
+.award-block-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 9px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.award-block-title h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.award-block-title span { color: var(--muted); font-size: .64rem; letter-spacing: .06em; }
+.award-person {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.award-person:last-of-type, .achievement:last-of-type { border-bottom: 0; }
+.award-rank {
+  color: var(--text);
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-size: 1.21rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.award-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.01rem;
+  font-weight: 700;
+}
+.award-person strong, .achievement strong {
+  color: var(--yellow);
+  text-align: right;
+  font-family: "Scoreboard BIZ UDPGothic", sans-serif;
+  font-size: 1.76rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.awards small { margin-left: 2px; color: var(--muted); font-size: .66rem; font-weight: 400; }
+.achievement {
+  display: grid;
+  grid-template-columns: 1fr 58px;
+  grid-template-areas: "tag count" "name count";
+  align-items: center;
+  gap: 3px 6px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.achievement .award-tag { grid-area: tag; }
+.achievement .award-name { grid-area: name; }
+.achievement strong { grid-area: count; }
+.award-tag {
+  min-width: 0;
+  overflow: hidden;
+  color: #704722;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 7px;
+  background: #f1dfbf;
+  border: 1px solid #a77a42;
+  border-radius: 2px;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html, body { width: 100%; height: 100%; overflow: hidden; }
+html:fullscreen .fullscreen-button { font-size: 0; opacity: .28; padding: 7px; }
+html:fullscreen .fullscreen-button:hover,
+html:fullscreen .fullscreen-button:focus-visible { opacity: 1; }
+body:has(.import-panel) { overflow: auto; }
+body:has(.import-panel) main { height: auto; min-height: 100dvh; }
+html:has(.calculator), body:has(.calculator) { width:100%; height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto; }
+body:has(.calculator) app-root { position:static; width:100%; height:auto; min-height:100dvh; overflow:visible; }
+body:has(.calculator) main.calculator { width:100%; max-width:1600px; min-height:100dvh; height:auto; margin:0 auto; }

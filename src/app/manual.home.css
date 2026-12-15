@@ -1,0 +1,123 @@
+.manual-home {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 54px 0 48px;
+}
+.home-intro {
+  position: relative;
+  margin-bottom: 34px;
+  padding: 0 0 30px;
+  border-bottom: 1px solid rgba(255,255,255,.28);
+}
+.home-intro p {
+  margin: 0 0 8px;
+  color: #9ed8ff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+.home-intro h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.35;
+}
+.home-intro h1 strong { color: #fff; font-size: clamp(34px, 5vw, 58px); }
+.home-intro span { color: #cbd9e4; font-size: 16px; }
+.calculator-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 86px;
+  margin-bottom: 14px;
+  padding: 14px 20px;
+  border: 2px solid #ffd166;
+  border-radius: 12px;
+  background: rgba(255,209,102,.13);
+  color: #fff;
+  text-decoration: none;
+}
+.calculator-card > span:nth-child(2) { display:flex; flex-direction:column; gap:4px; }
+.calculator-card strong { color:#ffd166; font-size:21px; }
+.calculator-card small { color:#e6edf3; font-size:14px; }
+.calculator-card > b { color:#ffd166; font-size:36px; font-weight:400; }
+.calculator-icon { display:grid; width:52px; height:52px; place-items:center; border-radius:50%; background:#ffd166; color:#523b00; font-size:26px; font-weight:900; }
+.calculator-card:hover { background:rgba(255,209,102,.2); }
+.calculator-card:focus-visible { outline:3px solid #ffd166; outline-offset:3px; }
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.home-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 116px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 12px;
+  background: rgba(255,255,255,.09);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(5,22,36,.16);
+}
+.home-card:hover { background: rgba(255,255,255,.15); filter: none; transform: translateY(-2px); }
+.home-card:focus-visible { outline-color: #9ed8ff; }
+.home-card > span:nth-child(2) { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
+.home-card strong { font-size: 20px; line-height: 1.35; }
+.home-card small { color: #cbd9e4; font-size: 14px; line-height: 1.45; }
+.home-card > b { color: #9ed8ff; font-size: 36px; font-weight: 400; }
+.home-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(158,216,255,.14);
+  color: #9ed8ff;
+  font-size: 27px;
+  font-weight: 900;
+}
+.role-card .home-icon { background: rgba(126,224,174,.14); color: #7ee0ae; }
+.prize-card .home-icon { background: rgba(255,209,102,.14); color: #ffd166; }
+.help-card .home-icon { background: rgba(255,154,143,.14); color: #ff9a8f; }
+
+@media(max-width:750px) {
+  .manual-home { padding: 8px 0 12px; }
+  .home-intro { margin-bottom: 10px; padding-bottom: 10px; }
+  .home-intro p { margin-bottom: 3px; font-size: 10px; }
+  .home-intro h1 { margin-bottom: 2px; font-size: 15px; line-height: 1.25; }
+  .home-intro h1 br { display: none; }
+  .home-intro h1 strong { margin-left: 5px; font-size: 22px; }
+  .home-intro span { font-size: 12px; }
+  .calculator-card { grid-template-columns:38px minmax(0,1fr) auto; min-height:62px; margin-bottom:6px; padding:8px 11px; gap:10px; border-radius:8px; }
+  .calculator-icon { width:38px; height:38px; font-size:19px; }
+  .calculator-card strong { font-size:15px; }
+  .calculator-card small { font-size:11px; line-height:1.3; }
+  .calculator-card > b { font-size:24px; }
+  .home-grid { grid-template-columns: 1fr; gap: 6px; }
+  .home-card {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    min-height: 62px;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 8px;
+  }
+  .home-icon { width: 38px; height: 38px; font-size: 18px; }
+  .home-card > span:nth-child(2) { gap: 2px; }
+  .home-card strong { font-size: 15px; line-height: 1.25; }
+  .home-card small { display: block; color: #cbd9e4; font-size: 11px; line-height: 1.3; }
+  .home-card > b { display: block; font-size: 24px; }
+}
+
+@media(max-height:760px) and (min-width:751px) {
+  .manual-home { padding-top: 22px; padding-bottom: 18px; }
+  .home-intro { margin-bottom: 18px; padding-bottom: 16px; }
+  .home-intro h1 strong { font-size: 42px; }
+  .home-card { min-height: 92px; padding: 14px 18px; }
+  .home-icon { width: 48px; height: 48px; }
+}

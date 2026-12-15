@@ -1,0 +1,24 @@
+<main class="prize-tool">
+  <header><p class="eyebrow">2026 ダーツ企画 · スタッフ用</p><h1>景品判定</h1><p>1人ずつ、ダーツ機の最終結果を入力してください。</p><a href="/manual">スタッフ用マニュアル</a> · <a href="/score">採点ツールへ</a></header>
+  <div class="layout">
+    <section aria-labelledby="input-title"><h2 id="input-title">ゲーム結果</h2>
+      <div class="game-picker" role="group" aria-label="ゲーム"><button type="button" [class.selected]="game === 'CU'" [attr.aria-pressed]="game === 'CU'" (click)="reset('CU')">カウントアップ</button><button type="button" [class.selected]="game === 'BB'" [attr.aria-pressed]="game === 'BB'" (click)="reset('BB')">ビッグブル</button></div>
+      <label class="score-label" for="final-score">最終スコア</label><input id="final-score" type="number" inputmode="numeric" min="0" [max]="game === 'CU' ? 1440 : 1680" step="1" placeholder="例：650" [(ngModel)]="score">
+      <ng-container *ngIf="game === 'CU'">
+        <label class="check"><input type="checkbox" [(ngModel)]="lowTon"> LOW TONを獲得した <strong>＋2 pt</strong></label>
+        <label class="check"><input type="checkbox" [(ngModel)]="otherAward"> LOW TON以外のアワードを獲得した <strong>＋3 pt</strong></label>
+        <p class="hint">各項目は獲得回数にかかわらず1回だけ加算。両方あれば両方を選択。ゾロ目は自動判定します（例：111・222）。</p>
+      </ng-container>
+      <ng-container *ngIf="game === 'BB'"><label class="score-label" for="sb-count">SBの本数（画面の黄枠内の数字）</label><input id="sb-count" type="number" inputmode="numeric" min="0" max="24" step="1" [(ngModel)]="sb"><p class="hint">1番の条件は1200点以上かつSB 2本以上。1200点以上でもSBが2本未満なら2番です。</p></ng-container>
+      <p role="alert" class="error" *ngIf="score !== null && !result">スコアとSBは範囲内の整数で入力してください（CU 0〜1440点／BB 0〜1680点、SB 0〜24本）。</p>
+    </section>
+    <section class="result" aria-live="polite" aria-atomic="true" aria-labelledby="result-title"><h2 id="result-title">誘導スタッフに伝える番号</h2>
+      <ng-container *ngIf="result as r; else empty"><strong class="prize-number">{{ r.number }}<small>番</small></strong><p class="bundle">{{ r.prizes }}</p><p *ngIf="game === 'CU'" class="breakdown">スコア分 {{ r.base }} ＋ ゾロ目 {{ r.repeated ? 3 : 0 }} ＋ LOW TON {{ lowTon ? 2 : 0 }} ＋ その他 {{ otherAward ? 3 : 0 }} ＝ <strong>{{ r.points }} pt</strong></p><p>この番号を1人分、誘導スタッフに伝えてください。</p></ng-container>
+      <ng-template #empty><p class="empty">結果を入力すると<br>番号と景品が表示されます。</p></ng-template>
+      <button class="next" type="button" (click)="reset()">次のお客さんへ · 入力をクリア</button>
+    </section>
+  </div>
+  <section class="reference"><h2>景品早見表</h2><table><thead><tr><th>番号</th><th>渡す景品</th></tr></thead><tbody><tr *ngFor="let n of numbers"><th>{{ n }}番</th><td>{{ prizes[n] }}</td></tr></tbody></table><p><strong>S</strong> 安楽亭 お食事券<br><strong>A</strong> マスカラ・ボールペン<br><strong>B</strong> ステッカー<br><strong>C</strong> ペコちゃんキャンディ・マシュマロ・クッピーラムネ</p><p>A・Cは種類の中から1つ選んでもらいます。景品は早い者勝ちです。</p>
+    <details><summary>在庫切れ時の交換条件（マニュアル12ページ）</summary><p>資料には「当日分のAまたはCの在庫が無くなった場合」として以下の記載があります。</p><ul><li>S 1つ → A 1つ または C 4つ</li><li>A 1つ → C 3つ</li><li>B 1つ → C 1つ</li></ul><p>在庫切れの対象と交換内容の関係は要確認です。画面の景品表示には自動適用していません。運営担当者に確認してください。</p></details>
+  </section><footer>参照：2026 ダーツ企画 マニュアル 11・12ページ。入力内容は保存・送信されません。</footer>
+</main>

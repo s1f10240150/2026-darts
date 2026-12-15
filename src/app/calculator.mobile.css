@@ -1,0 +1,71 @@
+@media(max-width:1050px) {
+  .toolbar { align-items:flex-start; flex-direction:column; }
+  .player-card { grid-template-columns:80px minmax(90px,1fr) minmax(160px,1.3fr) minmax(120px,1fr); }
+}
+@media(max-width:600px) {
+  .calculator { width:100%; max-width:100%; padding:12px 10px; }
+  .players-grid { width:100%; grid-template-columns:minmax(0,1fr); }
+  .player-card { width:100%; min-width:0; grid-template-columns:minmax(0,1fr) minmax(92px,.38fr); }
+  .calculator { padding:12px 10px; min-height:100dvh; }
+  .calculator-header { align-items:center; gap:8px; padding-bottom:8px; }
+  h1 { font-size:0.85rem; line-height:1.4; } h1 span { display:block; margin:2px 0 0; font-size:.85rem; }
+  .calculator-header a { font-size:.85rem; }
+  .toolbar { margin:10px 0; gap:6px; }
+  .toolbar p { font-size:.85rem; }
+  .toolbar-meta { width:100%; justify-content:space-between; gap:6px; }
+  .clear-all { min-height:36px; padding:5px 10px; font-size:.85rem; }
+  .game-picker { width:100%; gap:6px; }
+  .game-picker button { flex:1; padding:6px 4px; font-size:.85rem; min-height:38px; }
+  .players-grid { gap:8px; }
+  .player-card { grid-template-columns:minmax(0,1fr) minmax(92px,.38fr); border-left-width:3px; }
+  .player-header { grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:space-between; padding:4px 8px; border-right:0; border-bottom:1px solid var(--line); gap:4px; }
+  .player-header>div { display:flex; align-items:center; gap:8px; }
+  .player-header .eyebrow { display:none; }
+  h2 { font-size:.85rem; margin:0; }
+  .game-code { font-size:.85rem; margin:0 4px 0 0; padding:2px 4px; }
+  .clear { min-height:28px; font-size:.85rem; padding:3px 8px; }
+  .player-input { grid-column:1; grid-row:2; padding:8px 6px; }
+  .score-label { font-size:.85rem; margin-bottom:4px; }
+  .score-select { min-height:42px; padding:6px 20px 6px 6px; font-size:.85rem; }
+  .score-options { grid-template-columns:1fr 1fr; gap:5px; }
+  .score-options button { min-width:0; min-height:40px; padding:4px 2px; font-size:.72rem; line-height:1.2; }
+  .award-input { grid-column:1; grid-row:3; padding:4px 6px 8px; }
+  legend { font-size:.85rem; margin-bottom:0; }
+  fieldset label { min-height:32px; font-size:.85rem; gap:4px; }
+  fieldset span { font-size:.85rem; }
+  input[type=checkbox] { width:18px; height:18px; margin:0; }
+  .result { grid-column:2; grid-row:2 / 4; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; min-width:0; padding:8px 5px; border-left:1px solid var(--line-strong); border-top:0; text-align:center; }
+  .result-label { order:0; font-size:.76rem; }
+  .prize-number { order:1; align-self:center; font-size:clamp(1.7rem,8vw,2.1rem); line-height:1.1; margin:3px 0; white-space:nowrap; }
+  .prize-number small { font-size:.85rem; margin-left:2px; }
+  .points-total { order:2; font-size:.78rem; border:0; padding:0; gap:4px; justify-content:center; }
+  .lottery-result { order:3; font-size:.72rem; padding:4px; margin:2px 0 0; }
+  .result ul { display:none; grid-column:1; }
+  .result li { font-size:.8rem; }
+  .empty { grid-column:1; font-size:.7rem; text-align:center; }
+  .error { font-size:.85rem; margin:3px 0 0; }
+  details { margin-top:8px; font-size:.85rem; }
+  summary { padding:5px 0; }
+}
+
+@media(max-width:600px) {
+  .calculator-header { align-items:flex-start; flex-wrap:wrap; }
+  .toolbar-meta { align-items:flex-start; flex-wrap:wrap; }
+  .toolbar p { line-height:1.6; }
+  .player-card { grid-template-columns:minmax(0,1fr) minmax(92px,.38fr); }
+  .player-header { grid-column:1 / -1; grid-row:1; }
+  .player-input { grid-column:1; grid-row:2; padding:8px 6px; }
+  .award-input { grid-column:1; grid-row:3; padding:4px 6px 8px; }
+  .result { grid-column:2; grid-row:2 / 4; padding:8px 5px; }
+  .score-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .result-label { font-size:.72rem; overflow-wrap:anywhere; }
+  .prize-number { font-size:clamp(1.7rem,8vw,2.1rem); }
+  .score-select { font-size:16px; }
+  .score-options button { min-height:44px; font-size:.82rem; }
+  fieldset label { min-height:44px; flex-wrap:wrap; line-height:1.5; font-weight:500; }
+  fieldset span { font-weight:700; }
+  .game-picker button { line-height:1.5; }
+  .clear { min-height:36px; }
+  .points-total { flex-wrap:wrap; justify-content:center; }
+  .result-label, .score-label { font-weight:700; }
+}

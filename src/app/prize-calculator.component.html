@@ -1,0 +1,39 @@
+<main class="calculator" [class.bb]="game === 'BB'">
+  <header class="calculator-header"><h1>第10回赤羽台祭　<strong>ダーツ企画</strong><span>pt・景品番号計算</span></h1></header>
+  <div class="toolbar"><div class="game-picker" role="group" aria-label="ゲーム">
+    <button class="cu-button" type="button" [class.selected]="game === 'CU'" [attr.aria-pressed]="game === 'CU'" (click)="setGame('CU')"><b>CU</b> カウントアップ</button>
+    <button class="bb-button" type="button" [class.selected]="game === 'BB'" [attr.aria-pressed]="game === 'BB'" (click)="setGame('BB')"><b>BB</b> ビッグブル</button>
+  </div><div class="toolbar-meta"><button class="clear-all" type="button" (click)="resetAll()">全員クリア</button></div></div>
+  <div class="players-grid" role="region" aria-label="4人分の入力欄" tabindex="0">
+    <section class="player-card" *ngFor="let player of players; let i = index" [attr.aria-labelledby]="'player-' + i">
+      <header class="player-header"><div><span class="eyebrow">{{ game === 'CU' ? 'COUNT UP' : 'BIG BULL' }}</span><h2 [id]="'player-' + i"><span class="game-code">{{ game }}</span> {{ i + 1 }}人目</h2></div><button class="clear" type="button" (click)="reset(player)" [attr.aria-label]="(i + 1) + '人目をクリア'">クリア</button></header>
+      <div class="player-input">
+        <label class="score-label" [for]="'score-' + i">最終スコアの範囲</label>
+        <div class="score-options" role="group" [attr.aria-label]="(i + 1) + '人目のスコア範囲'">
+          <button type="button" *ngFor="let option of scoreOptions" [class.selected]="player.score === option.value" [attr.aria-pressed]="player.score === option.value" (click)="selectScore(player, option.value)">{{ option.label }}</button>
+        </div>
+      </div>
+      <div class="award-input">
+        <fieldset *ngIf="game === 'CU'"><legend>ボーナス・アワード</legend>
+          <label><input type="checkbox" [(ngModel)]="player.repeatedScore">スコアがゾロ目 <span>+3 pt</span></label>
+          <label><input type="checkbox" [(ngModel)]="player.lowTon">LOW TON <span>+2 pt</span></label>
+          <label><input type="checkbox" [(ngModel)]="player.threeInTheBlack">Three in the Black <span>+10 pt</span></label>
+          <label><input type="checkbox" [(ngModel)]="player.otherAward">その他のアワード <span>+3 pt</span></label>
+        </fieldset>
+        <fieldset *ngIf="game === 'BB'"><legend>センターブル</legend><label><input type="checkbox" [(ngModel)]="player.centerBull">センターブル2回以上</label></fieldset>
+        <fieldset class="lottery-input"><legend>福引券</legend><label><input type="checkbox" [(ngModel)]="player.nearNextBorder">次のスコアボーダーまで{{ lotteryBorderMargin }}点以内</label></fieldset>
+      </div>
+      <section class="result" aria-live="polite" aria-atomic="true" [attr.aria-label]="(i + 1) + '人目の判定結果'">
+        <p class="result-label">景品番号</p>
+        <ng-container *ngIf="result(player) as value; else empty">
+          <strong class="prize-number">{{ value.number }}<small>番</small></strong>
+          <p class="lottery-result" *ngIf="player.nearNextBorder"><b>福引券</b> 1枚</p>
+          <p class="points-total" *ngIf="game === 'CU'">合計 <b>{{ value.points }} pt</b></p>
+          <ul *ngIf="game === 'CU'"><li>スコア分 <b>{{ value.base }} pt</b></li><li *ngIf="player.repeatedScore">ゾロ目 <b>+3 pt</b></li><li *ngIf="player.lowTon">LOW TON <b>+2 pt</b></li><li *ngIf="player.threeInTheBlack">Three in the Black <b>+10 pt</b></li><li *ngIf="player.otherAward">その他のアワード <b>+3 pt</b></li></ul>
+        </ng-container>
+        <ng-template #empty><strong class="prize-number pending">—</strong></ng-template>
+      </section>
+    </section>
+  </div>
+  <details><summary>{{ game }}の計算ルール</summary><ng-container *ngIf="game === 'CU'"><p>650点以上：10pt／600〜649点：6pt／500〜599点：5pt／400〜499点：3pt／300〜399点：2pt／299点以下：1pt</p><p>ゾロ目：+3pt／LOW TON：+2pt／Three in the Black：+10pt／上記以外のアワード：+3pt</p><p>10pt以上→1番／5〜9pt→2番／3〜4pt→3番／2pt→4番／1pt→5番</p></ng-container><p *ngIf="game === 'BB'">1200点以上かつセンターブル2回以上→1番／900点以上（1番の条件を満たさない場合）→2番／700〜899点→3番／400〜699点→4番／399点以下→5番</p><p>福引券：次のスコアボーダーまで{{ lotteryBorderMargin }}点以内なら、チェックして1枚配布します。</p></details>
+</main>

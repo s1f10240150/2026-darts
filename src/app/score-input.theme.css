@@ -1,0 +1,39 @@
+.scoring-page { --game-accent: var(--green); }
+.scoring-page.big-bull-scoring { --game-accent: var(--red); }
+
+:host { display: block; min-height: 100dvh; background: var(--bg); color: var(--text); color-scheme: light; }
+.scoring-header { border-bottom: 1px solid var(--line-strong); padding-bottom: 10px; margin-bottom: 12px; }
+h1 { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; letter-spacing: .02em; }
+.title-accent { color: var(--text); }
+.scoring-header p { color: var(--muted); font-size: .8rem; }
+.board-panel, .score-panel { border-radius: 4px; }
+.board-panel { border-top: 2px solid var(--game-accent); }
+.score-panel { border-top: 2px solid var(--line-strong); }
+.rule-picker { gap: 8px; }
+.rule-picker button { background: var(--panel); border-color: var(--line); color: var(--muted); font-size: .85rem; }
+.rule-code { font-size: .7rem; font-weight: 700; margin-right: 5px; }
+.rule-picker .cu-rule { --game-accent: var(--green); }
+.rule-picker .bb-rule { --game-accent: var(--red); }
+.rule-picker button.selected { background: var(--panel-alt); border-color: var(--game-accent); color: var(--game-accent); }
+.rule-picker button:disabled:not(.selected) { opacity: .65; }
+button { border-radius: 3px; }
+button.miss { background: var(--panel-alt); border-color: var(--line-strong); color: var(--text); }
+.next-round { background: var(--game-accent); border-color: var(--game-accent); color: #fffaf2; }
+.total { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px; }
+.total > span { color: var(--muted); font-size: .8rem; }
+.total strong { color: var(--text); font-weight: 700; font-style: normal; }
+.total small { color: var(--muted); font-size: .9rem; }
+.current-throws span { background: var(--panel-alt); border: 1px solid var(--line); color: var(--muted); border-radius: 3px; }
+.current-throws .filled { color: var(--text); }
+.last-hit { background: var(--panel-alt); color: var(--text); border-radius: 3px; }
+h2 { color: var(--muted); font-size: .85rem; letter-spacing: .02em; }
+.round-name { color: var(--game-accent); font-weight: 700; }
+.round-throws span { background: var(--panel-alt); border-radius: 3px; }
+.history li strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .scoring-header { padding-bottom: 8px; margin-bottom: 8px; }
+  .scoring-header h1 { font-size: .95rem; }
+  .board-panel, .total { border-radius: 4px; }
+  .total strong { font-size: 2.7rem; }
+  .action-area { background: var(--bg); border-top: 1px solid var(--line); }
+}

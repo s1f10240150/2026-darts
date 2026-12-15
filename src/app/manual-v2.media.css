@@ -1,0 +1,11 @@
+.step-gallery {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px;
+}
+.step-gallery figure { min-width:0; margin:0; padding:10px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.07); }
+.step-gallery img { width:100%; height:210px; object-fit:contain; }
+.step-gallery figcaption { margin-top:9px; color:#fff; font-size:13px; font-weight:700; line-height:1.5; text-align:left; }
+@media(max-width:760px) {
+  .step-gallery { grid-template-columns:1fr; }
+  .step-gallery figure { padding:8px; }
+  .step-gallery img { height:auto; max-height:300px; }
+}

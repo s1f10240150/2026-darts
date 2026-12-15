@@ -1,0 +1,37 @@
+.manual-prize-block{padding:18px;background:transparent;border:0;border-radius:0}.manual-prize-block h2{margin:0 0 5px;font-size:19px;color:var(--text)}.manual-prize-block>p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6}.prize-notice{display:flex;align-items:center;gap:14px;padding:13px 16px;background:transparent;border:0}.prize-notice strong{color:var(--red);font-size:17px;white-space:nowrap}.prize-notice span{font-size:14px;line-height:1.5}.prize-methods{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.prize-methods article{min-width:0;padding:16px;background:transparent;border:0;border-radius:0}.prize-methods article:first-child{--method-accent:var(--green)}.prize-methods article:nth-child(2){--method-accent:var(--red)}.prize-methods h3{font-size:18px;margin:0 0 5px}.prize-methods article>p{font-size:14px;color:var(--muted);margin:0 0 12px}.prize-methods h4{font-size:14px;margin:15px 0 6px}.manual-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.manual-table th,.manual-table td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:middle}.manual-table thead th{background:#e3d4c2;font-weight:700}.manual-table tbody th{width:72%;background:rgba(238,226,210,.5);font-weight:600}.manual-table td{width:28%;text-align:center;font-weight:700}.manual-table small{display:block;color:var(--muted);font-size:14px;font-weight:500}.prize-number{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 7px;border-radius:3px;background:var(--red);color:#fff;font-size:18px;font-weight:800;line-height:1}.gift-table td:first-child{width:74px;text-align:center}.gift-table td:last-child{text-align:left}.gift-bundle{display:inline-flex;align-items:center;gap:5px;margin:2px 14px 2px 0;white-space:nowrap}.kind-table td:first-child{width:72px;text-align:center}.kind-table td:last-child{text-align:left;font-weight:500}.kind-badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#002060;color:#fff;font-size:16px;font-weight:800}.kind-badge[data-kind=A]{background:#ffc000;color:#302500}.kind-badge[data-kind=B]{background:#e97132;color:#261407}.kind-badge[data-kind=C]{background:#4ea72e;color:#14280b}.replacement-block{border-top-color:var(--yellow)}.prize-caveat{font-size:14px!important;margin:12px 0 0!important}
+.manual-prize-block .game-code{display:inline-block;vertical-align:1px;margin:0 4px 0 0}.manual-prize-block .cu-code{--accent:var(--green)}.manual-prize-block .bb-code{--accent:var(--red)}
+.topic-hint{grid-column:1/-1;margin:0 0 8px;padding:10px 0;border:0;background:transparent;color:var(--text);font-size:16px;font-weight:700;line-height:1.5}.topic-hint::before{content:'選択順';margin-right:10px;color:var(--muted);font-size:14px;font-weight:700}.topic-hint.cu-hint{border-color:var(--green);color:var(--green)}.topic-hint.bb-hint{border-color:var(--red);color:var(--red)}
+
+.prize-manual { display:grid; gap:14px; } .prize-methods .cu-heading { color:var(--green); } .prize-methods .bb-heading { color:var(--red); } .sb-note { font-size:14px; line-height:1.7; margin:12px 0; } .manual-prize-block a { color:var(--text); text-underline-offset:3px; }
+.prize-tool-link { display:block; width:fit-content; margin:0 0 12px; padding:10px 14px; border:1px solid #19617e; border-radius:3px; background:#e3f2f8; color:#19617e!important; font-weight:800; text-decoration:none; }
+
+.manual-table .pt-value { background:#e3f2f8; color:#19617e; font-weight:800; } .manual-table .pt-threshold { color:#19617e; background:#edf6fa; } .manual-prize-block .prize-number { background:var(--red); }
+.manual-table.gift-table { table-layout:fixed; }
+.manual-table.gift-table th:first-child { width:64px; text-align:center; }
+.manual-table.gift-table th:last-child { width:auto; }
+.manual-table.gift-table td:last-child { width:auto; text-align:left; }
+.manual-table.gift-table .gift-bundle { margin:2px 10px 2px 0; }
+
+/* 景品記号はバッジではなく、記号そのものを色分けして表示 */
+.manual-prize-block .kind-badge,
+.manual-prize-block .prize-kind-label {
+  display: inline;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  font-size: 1.15em;
+  line-height: inherit;
+  font-weight: 900;
+}
+.manual-prize-block .kind-badge[data-kind="S"],
+.manual-prize-block .prize-kind-S { color: #123f91; }
+.manual-prize-block .kind-badge[data-kind="A"],
+.manual-prize-block .prize-kind-A { color: #d99f00; }
+.manual-prize-block .kind-badge[data-kind="B"],
+.manual-prize-block .prize-kind-B { color: #d95d1f; }
+.manual-prize-block .kind-badge[data-kind="C"],
+.manual-prize-block .prize-kind-C { color: #3c9f27; }

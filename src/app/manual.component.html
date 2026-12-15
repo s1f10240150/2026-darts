@@ -1,0 +1,87 @@
+<div class="manual-site">
+  <header class="manual-header">
+    <button class="header-icon menu-trigger" type="button" aria-label="目次を開く" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()"><span></span><span></span><span></span></button>
+    <a class="brand" href="/manual"><small>第10回赤羽台祭 · スタッフ用</small><span>ダーツ企画 <b>マニュアル</b></span></a>
+    <div class="header-actions"><button class="header-icon search-trigger" type="button" aria-label="マニュアルを検索" [attr.aria-expanded]="searchOpen" (click)="toggleSearch()">⌕</button><a class="tool" href="/#prizes">pt・景品番号計算 ↗</a></div>
+  </header>
+  <div class="mobile-search" *ngIf="searchOpen">
+    <label for="manual-search">マニュアル内を検索</label>
+    <div class="search-field"><span aria-hidden="true">⌕</span><input #searchInput id="manual-search" type="search" [(ngModel)]="searchQuery" placeholder="キーワードを入力" autocomplete="off"><button type="button" *ngIf="searchQuery" aria-label="検索語を消去" (click)="searchQuery = ''">×</button></div>
+    <div class="search-results" *ngIf="searchQuery.trim()">
+      <button type="button" *ngFor="let result of searchResults" (click)="openSearchResult(result)"><span class="search-result-meta"><small>担当：{{ result.group }}</small></span><strong>{{ result.title }}</strong><span class="search-result-excerpt">{{ result.excerpt }}</span></button>
+      <p *ngIf="searchResults.length === 0">「{{ searchQuery }}」に近い項目は見つかりませんでした<br><small>別の短い言葉でも試してみてください</small></p>
+    </div>
+  </div>
+  <button class="drawer-backdrop" type="button" *ngIf="menuOpen" aria-label="目次を閉じる" (click)="menuOpen = false"></button>
+  <aside class="manual-drawer" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+    <div class="drawer-heading"><div><small>CONTENTS</small><strong>目次</strong></div><button type="button" aria-label="目次を閉じる" (click)="menuOpen = false">×</button></div>
+    <div class="drawer-groups"><section *ngFor="let group of groups; let groupIndex = index" [class.web-hidden-group]="groupIndex === 0"><button class="drawer-group" type="button" [class.selected]="category === groupIndex" (click)="select(groupIndex)">{{ group.name }}</button><button class="drawer-page" type="button" *ngFor="let topic of group.pages; let pageIndex = index" [class.current]="category === groupIndex && page === pageIndex" (click)="select(groupIndex, pageIndex)">{{ friendlyTitle(topic) }}</button></section></div>
+    <a class="drawer-tool" href="/#prizes">pt・景品番号計算ツール →</a>
+  </aside>
+  <nav class="desktop-nav" *ngIf="category !== -1" aria-label="マニュアルの項目"><button *ngFor="let group of groups; let i = index" [class.web-hidden-group]="i === 0" type="button" [class.selected]="category === i" [attr.aria-pressed]="category === i" (click)="select(i)">{{ group.name }}</button></nav>
+  <main aria-live="polite">
+    <section class="manual-home" *ngIf="category === -1; else guideContent">
+      <div class="home-intro">
+        <p>MANUAL TOP</p>
+        <h1>ダーツ企画<br><strong>スタッフマニュアル</strong></h1>
+        <span>確認したい内容を選んでください</span>
+      </div>
+      <a class="calculator-card" href="/#prizes">
+        <span class="calculator-icon" aria-hidden="true">#</span>
+        <span><strong>景品番号計算ツール</strong><small>スコアとアワードを入力して、景品番号を出す</small></span>
+        <b aria-hidden="true">›</b>
+      </a>
+      <div class="home-grid">
+        <button type="button" class="home-card" (click)="select(0, 0)"><span class="home-icon" aria-hidden="true">!</span><span><strong>基本ルール・注意事項</strong><small>ゲームのルールと、安全に遊ぶための注意を確認する</small></span><b aria-hidden="true">›</b></button>
+        <button type="button" class="home-card" (click)="select(0, 2)"><span class="home-icon" aria-hidden="true">i</span><span><strong>企画説明</strong><small>遊べるゲームと、企画の進め方を確認する</small></span><b aria-hidden="true">›</b></button>
+        <button type="button" class="home-card role-card" (click)="select(1, 0)"><span class="home-icon" aria-hidden="true">→</span><span><strong>誘導・景品スタッフの役割</strong><small>お客さんの案内と、景品コーナーでの対応を確認する</small></span><b aria-hidden="true">›</b></button>
+        <button type="button" class="home-card role-card" (click)="select(2)"><span class="home-icon" aria-hidden="true">◎</span><span><strong>ブーススタッフの役割</strong><small>ゲーム開始から終了後までの対応を確認する</small></span><b aria-hidden="true">›</b></button>
+        <button type="button" class="home-card" (click)="select(4)"><span class="home-icon" aria-hidden="true">▶</span><span><strong>iPad操作について</strong><small>ゲームの選択、人数設定、プレイ中の操作を確認する</small></span><b aria-hidden="true">›</b></button>
+        <button type="button" class="home-card prize-card" (click)="select(5)"><span class="home-icon" aria-hidden="true">★</span><span><strong>景品について</strong><small>景品番号の判定と、お客さんに渡す景品を確認する</small></span><b aria-hidden="true">›</b></button>
+      </div>
+    </section>
+    <ng-template #guideContent>
+    <div class="section-tabs topic-page-tabs" *ngIf="category !== 5 && category !== 4" aria-label="この項目のページ">
+      <button type="button" *ngFor="let topic of groups[category].pages; let i = index" [class.selected]="page === i" [attr.data-game]="gameTone(topic)" (click)="jumpToPage(i)">{{ friendlyTitle(topic) }}</button>
+    </div>
+    <ng-container *ngIf="category === 5; else regularTopics">
+      <section class="prize-manual">
+        <div class="prize-tabs" role="tablist" aria-label="景品情報"><button type="button" role="tab" *ngFor="let tab of ['判定','配布']" [class.selected]="prizeTab === tab" [attr.aria-selected]="prizeTab === tab" (click)="prizeTab = $any(tab)">{{ tab === '判定' ? '景品の判定' : '景品の渡し方' }}</button></div>
+        <ng-container *ngIf="prizeTab === '判定'">
+          <section class="manual-prize-block"><h2>景品番号の判定</h2><p><strong>{{ groups[5].pages[0].lines[0] }}</strong></p><a class="prize-tool-link" href="/#prizes">pt・景品番号計算ツールを開く →</a><h3>ブーススタッフ向け説明</h3><p><strong>{{ groups[5].pages[0].lines[2] }}</strong></p>
+            <div class="section-tabs prize-game-picker" role="group" aria-label="判定するゲーム">
+              <button type="button" data-game="cu" [class.selected]="prizeGame === 'CU'" [attr.aria-pressed]="prizeGame === 'CU'" (click)="prizeGame = 'CU'">CU · カウントアップ</button>
+              <button type="button" data-game="bb" [class.selected]="prizeGame === 'BB'" [attr.aria-pressed]="prizeGame === 'BB'" (click)="prizeGame = 'BB'">BB · ビッグブル</button>
+            </div>
+            <div class="prize-methods">
+              <article *ngIf="prizeGame === 'CU'"><h3 class="cu-heading">カウントアップ</h3><p>スコア分とボーナスを合計してptを出します。</p><table class="manual-table"><thead><tr><th>条件</th><th>pt</th></tr></thead><tbody><tr *ngFor="let row of cuRows"><th>{{ row[0] }}</th><td class="pt-value">{{ row[1] }}</td></tr></tbody></table>
+              <h4>合計pt → 景品番号</h4><table class="manual-table"><tbody><tr *ngFor="let row of cuPrizeRows"><th class="pt-threshold">{{ row[0] }}</th><td><span class="prize-number">{{ row[1] }}</span> 番</td></tr></tbody></table></article>
+              <article *ngIf="prizeGame === 'BB'"><h3 class="bb-heading">ビッグブル</h3><p>上から順に条件を確認します。</p><table class="manual-table"><thead><tr><th>条件</th><th>番号</th></tr></thead><tbody><tr *ngFor="let row of bbRows"><th>{{ row[0] }}</th><td><span class="prize-number">{{ row[1] }}</span> 番</td></tr></tbody></table><p class="sb-note">SBはセンターブルです。1番は1200点以上に加えて、SBが2本以上必要です。</p><a class="image-link" href="assets/manual/image11.png" target="_blank" rel="noopener"><img src="assets/manual/image11.png" alt="SB本数の確認場所。黄色い中心の下の数字を確認します。"><span>SB本数の確認場所（タップで拡大）</span></a></article>
+            </div>
+          </section>
+        </ng-container>
+        <ng-container *ngIf="prizeTab === '配布'">
+          <section class="manual-prize-block"><h2>番号ごとの景品</h2><p><strong>{{ groups[5].pages[1].lines[0] }}</strong></p><table class="manual-table gift-table"><thead><tr><th>番号</th><th>渡す景品</th></tr></thead><tbody><tr *ngFor="let row of giftRows"><th><span class="prize-number">{{ row.number }}</span> 番</th><td><span class="gift-bundle" *ngFor="let item of row.items"><b class="kind-badge" [attr.data-kind]="item[0]">{{ item[0] }}</b>{{ item[1] }}</span><div class="gift-alternative" *ngIf="giftAlternative(row.number)"><small>または（在庫切れ時）</small><span [innerHTML]="prizeLabels(giftAlternative(row.number))"></span></div></td></tr></tbody></table></section>
+          <section class="manual-prize-block"><h2>景品の種類</h2><p>AとCは、その種類の中からお客さんに選んでもらいます。</p><table class="manual-table kind-table"><tbody><tr *ngFor="let row of kindRows"><th><b class="kind-badge" [attr.data-kind]="row[0]">{{ row[0] }}</b></th><td>{{ row[1] }}</td></tr></tbody></table></section>
+          <section class="manual-prize-block"><h2>在庫切れ時の代替</h2><p>元資料の交換表です。適用する条件は企画メンバーに確認してください。</p><table class="manual-table replacement-table"><thead><tr><th>元の景品</th><th>代替候補</th></tr></thead><tbody><tr *ngFor="let row of replacementRows"><th><b class="kind-badge" [attr.data-kind]="row.from">{{ row.from }}</b> {{ row.quantity }}</th><td><ng-container *ngFor="let item of row.to; let last = last"><span class="replacement-option"><b class="kind-badge" [attr.data-kind]="item[0]">{{ item[0] }}</b> {{ item[1] }}</span><span class="replacement-or" *ngIf="!last">または</span></ng-container></td></tr></tbody></table></section>
+        </ng-container>
+      </section>
+    </ng-container>
+    <ng-template #regularTopics><ng-container *ngFor="let topic of visibleTopics; let i = index">
+      <section class="topic" [id]="'guide-' + category + '-' + i" [attr.data-game]="gameTone(topic)" [class.ipad-topic]="category === 4">
+      <h2 class="topic-title" *ngIf="category !== 4">{{ friendlyTitle(topic) }}</h2>
+      <ng-container *ngIf="category === 4">
+        <h2 class="topic-title" *ngIf="i !== 1">{{ i === 0 ? '① ゲーム選択' : i === 2 ? '② 人数設定' : i === 3 ? '③ ゲーム中の操作' : '④ 終了後' }}</h2>
+        <h3 class="game-branch" *ngIf="i === 0 || i === 1">{{ i === 0 ? 'カウントアップの場合' : 'ビッグブルの場合' }}</h3>
+      </ng-container>
+      <div class="topic-body" [class.has-image]="topic.image || topic.images">
+        <p class="topic-hint" *ngIf="topic.hint && category !== 4" [class.cu-hint]="topic.hint.includes('PRACTICE')" [class.bb-hint]="topic.hint.includes('PARTY')">{{ topic.hint }}</p>
+        <ul><li *ngFor="let line of topic.lines" [attr.data-tone]="lineStyle(line)" [class.prize-kind]="topic.title === '景品の種類・選び方' && 'SABC'.includes(line.charAt(0))"><ng-container *ngIf="topic.title === '景品の種類・選び方' && 'SABC'.includes(line.charAt(0)); else normalLine"><strong class="kind-badge" [attr.data-kind]="line.charAt(0)">{{ line.charAt(0) }}</strong><span>{{ line.slice(1).trim() }}</span></ng-container><ng-template #normalLine><span [innerHTML]="inlineLine(line, topic.emphasis)"></span></ng-template></li></ul>
+        <div class="image-pair" *ngIf="topic.images"><figure class="image-link" *ngFor="let item of topic.images"><a [href]="'assets/manual/' + item.src" target="_blank" rel="noopener"><img [src]="'assets/manual/' + item.src" [alt]="item.alt"></a><figcaption>{{ item.caption }}</figcaption></figure></div>
+        <a class="image-link" *ngIf="topic.image" [href]="'assets/manual/' + topic.image" target="_blank" rel="noopener" aria-label="操作画像を拡大して開く"><img [src]="'assets/manual/' + topic.image" [alt]="topic.alt"><span>画像をタップして拡大 ↗</span></a>
+      </div>
+      </section>
+    </ng-container></ng-template>
+    </ng-template>
+  </main>
+</div>

@@ -1,0 +1,65 @@
+<div class="v2-shell">
+  <header class="site-header">
+    <button class="menu-trigger" type="button" aria-label="メニューを開く" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()"><span></span><span></span><span></span></button>
+    <a class="brand" href="/?manual-v2=1" aria-label="スタッフガイドのトップへ"><span>第10回赤羽台祭</span><strong>ダーツ企画 スタッフガイド</strong></a>
+    <div class="header-links"><a href="/#prizes">景品番号を計算</a><a href="/manual">現行版</a></div>
+  </header>
+  <button class="menu-backdrop" type="button" *ngIf="menuOpen" aria-label="メニューを閉じる" (click)="closeMenu()"></button>
+  <aside class="side-menu" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+    <header><div><small>MENU</small><strong>スタッフガイド</strong></div><button type="button" aria-label="メニューを閉じる" (click)="closeMenu()">×</button></header>
+    <a class="menu-home" href="/?manual-v2=1">トップ・担当選択</a>
+    <nav aria-label="担当別ガイド"><section *ngFor="let role of roles"><button class="menu-role" type="button" [class.current]="selectedRole === role.id" (click)="selectRole(role)"><span>{{ role.short }}</span><strong>{{ role.title }}</strong><small>{{ role.description }}</small></button><button class="menu-step" *ngFor="let step of role.steps" type="button" [class.current]="isCurrentStep(role, step)" (click)="selectStep(role, step)">{{ step.label }}</button></section></nav>
+    <a class="menu-prize" href="/#prizes">景品番号を計算する →</a>
+    <a class="menu-current" href="/manual">現行版のマニュアルを見る</a>
+  </aside>
+
+  <main *ngIf="!currentRole; else roleGuide" class="role-home">
+    <section class="hero">
+      <p class="eyebrow">STAFF GUIDE · PROTOTYPE</p>
+      <h1>担当を選んでください</h1>
+      <p>必要な仕事だけを、当日の流れに沿って確認できます。</p>
+    </section>
+    <section class="role-grid" aria-label="担当を選ぶ">
+      <button *ngFor="let role of roles" type="button" class="role-card" [style.--role-color]="role.color" (click)="selectRole(role)">
+        <span class="role-code">{{ role.short }}</span><span><strong>{{ role.title }}</strong><small>{{ role.description }}</small></span><b aria-hidden="true">→</b>
+      </button>
+    </section>
+    <section class="quick-actions">
+      <a class="primary-action" href="/#prizes"><span>#</span><strong>景品番号を計算する</strong><b>→</b></a>
+      <a class="help-action" href="#help"><span>!</span><strong>困ったとき</strong><small>近くの企画メンバーへ確認する</small></a>
+    </section>
+    <section id="help" class="help-box"><h2>判断に迷ったら</h2><p>操作や案内で分からないことがあった場合は、自分だけで判断せず、近くのダーツ企画メンバーへ確認してください。</p></section>
+  </main>
+
+  <ng-template #roleGuide>
+    <main class="role-guide" *ngIf="currentRole as role" [style.--role-color]="role.color">
+      <button class="back-button" type="button" (click)="backToRoles()">← 担当を選び直す</button>
+      <header class="role-title"><span>{{ role.short }}</span><div><p>担当別ガイド</p><h1>{{ role.title }}</h1><small>{{ role.description }}</small></div></header>
+      <nav class="jump-nav" aria-label="この担当の仕事"><button *ngFor="let step of role.steps; let i = index" type="button" (click)="jumpTo(step)"><small>0{{ i + 1 }}</small>{{ step.label }}</button></nav>
+      <div class="steps">
+        <article *ngFor="let step of role.steps; let i = index" class="step" [id]="step.id">
+          <header><span>0{{ i + 1 }}</span><div><p>{{ step.label }}</p><h2>{{ step.title }}</h2></div></header>
+          <p class="step-lead">{{ step.lead }}</p>
+          <a *ngIf="role.id === 'prize' && step.id === 'number' && step.action" class="step-action prize-action-top" [href]="step.action.href">{{ step.action.label }} →</a>
+          <ul *ngIf="!(role.id === 'prize' && step.id === 'give')"><li *ngFor="let point of step.points"><span aria-hidden="true">✓</span>{{ point }}</li></ul>
+          <div class="prize-rules" *ngIf="role.id === 'prize' && step.id === 'number'">
+            <section class="cu-panel"><h3><b>CU</b> カウントアップ</h3><h4>① スコア分のpt</h4><table><thead><tr><th>最終スコア</th><th>pt</th></tr></thead><tbody><tr *ngFor="let row of cuPointRows"><th>{{ row[0] }}</th><td>{{ row[1] }}</td></tr></tbody></table><h4>② ボーナスを加算</h4><table><thead><tr><th>条件</th><th>加算</th></tr></thead><tbody><tr *ngFor="let row of cuBonusRows"><th>{{ row[0] }}</th><td>{{ row[1] }}</td></tr></tbody></table><h4>③ 合計ptから番号を確認</h4><table><thead><tr><th>合計pt</th><th>番号</th></tr></thead><tbody><tr *ngFor="let row of cuNumberRows"><th>{{ row[0] }}</th><td><b class="number-badge">{{ row[1] }}</b></td></tr></tbody></table></section>
+            <section class="bb-panel"><h3><b>BB</b> ビッグブル</h3><p>上から順に条件を確認します。</p><table><thead><tr><th>最終スコア・条件</th><th>番号</th></tr></thead><tbody><tr *ngFor="let row of bbNumberRows"><th>{{ row[0] }}</th><td><b class="number-badge">{{ row[1] }}</b></td></tr></tbody></table><small>※ 1番は1200点以上に加えて、SBが2本以上必要です。</small></section>
+          </div>
+          <table class="gift-table" *ngIf="role.id === 'prize' && step.id === 'give'"><thead><tr><th>番号</th><th>渡す景品</th></tr></thead><tbody><tr *ngFor="let row of giftRows"><th><b class="number-badge">{{ row.number }}</b> 番</th><td><span class="gift-item" *ngFor="let item of row.items"><b class="prize-kind" [attr.data-kind]="item[0]">{{ item[0] }}</b>{{ item[1] }}</span></td></tr></tbody></table>
+          <div class="prize-legend" *ngIf="role.id === 'prize' && step.id === 'give'">
+            <p><b class="prize-kind" data-kind="S">S</b><span>安楽亭 お食事券</span></p>
+            <p><b class="prize-kind" data-kind="A">A</b><span>マスカラ・ボールペン</span></p>
+            <p><b class="prize-kind" data-kind="B">B</b><span>ステッカー</span></p>
+            <p><b class="prize-kind" data-kind="C">C</b><span>キャンディ・マシュマロ・クッピーラムネ</span></p>
+          </div>
+          <p class="warning" *ngIf="step.warning"><b>!</b>{{ step.warning }}</p>
+          <div class="step-gallery" *ngIf="step.images"><figure *ngFor="let image of step.images"><img [src]="'assets/manual/' + image.src" [alt]="image.alt"><figcaption>{{ image.caption }}</figcaption></figure></div>
+          <figure *ngIf="step.image"><img [src]="'assets/manual/' + step.image" [alt]="step.imageAlt"><figcaption>{{ step.imageAlt }}</figcaption></figure>
+          <a *ngIf="step.action && !(role.id === 'prize' && step.id === 'number')" class="step-action" [href]="step.action.href">{{ step.action.label }} →</a>
+        </article>
+      </div>
+      <footer><button type="button" (click)="backToRoles()">← 担当を選び直す</button><a href="/manual">現行版のマニュアルを見る</a></footer>
+    </main>
+  </ng-template>
+</div>

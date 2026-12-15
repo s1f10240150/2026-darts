@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "recordCount": 30,
+  "countUp": [
+    {
+      "rank": 1,
+      "name": "サンプル 01",
+      "score": 650
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 02",
+      "score": 650
+    },
+    {
+      "rank": 3,
+      "name": "サンプル 03",
+      "score": 605
+    },
+    {
+      "rank": 3,
+      "name": "サンプル 04",
+      "score": 605
+    },
+    {
+      "rank": 5,
+      "name": "サンプル 05",
+      "score": 560
+    },
+    {
+      "rank": 5,
+      "name": "サンプル 06",
+      "score": 560
+    },
+    {
+      "rank": 7,
+      "name": "サンプル 07",
+      "score": 515
+    },
+    {
+      "rank": 7,
+      "name": "サンプル 08",
+      "score": 515
+    },
+    {
+      "rank": 9,
+      "name": "サンプル 09",
+      "score": 470
+    },
+    {
+      "rank": 9,
+      "name": "サンプル 10",
+      "score": 470
+    },
+    {
+      "rank": 11,
+      "name": "サンプル 11",
+      "score": 425
+    },
+    {
+      "rank": 11,
+      "name": "サンプル 12",
+      "score": 425
+    },
+    {
+      "rank": 13,
+      "name": "サンプル 13",
+      "score": 380
+    },
+    {
+      "rank": 13,
+      "name": "サンプル 14",
+      "score": 380
+    },
+    {
+      "rank": 15,
+      "name": "サンプル 15",
+      "score": 335
+    }
+  ],
+  "bigBull": [
+    {
+      "rank": 1,
+      "name": "サンプル 01",
+      "score": 1250
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 02",
+      "score": 1250
+    },
+    {
+      "rank": 3,
+      "name": "サンプル 03",
+      "score": 1170
+    },
+    {
+      "rank": 3,
+      "name": "サンプル 04",
+      "score": 1170
+    },
+    {
+      "rank": 5,
+      "name": "サンプル 05",
+      "score": 1090
+    },
+    {
+      "rank": 5,
+      "name": "サンプル 06",
+      "score": 1090
+    },
+    {
+      "rank": 7,
+      "name": "サンプル 07",
+      "score": 1010
+    },
+    {
+      "rank": 7,
+      "name": "サンプル 08",
+      "score": 1010
+    },
+    {
+      "rank": 9,
+      "name": "サンプル 09",
+      "score": 930
+    },
+    {
+      "rank": 9,
+      "name": "サンプル 10",
+      "score": 930
+    },
+    {
+      "rank": 11,
+      "name": "サンプル 11",
+      "score": 850
+    },
+    {
+      "rank": 11,
+      "name": "サンプル 12",
+      "score": 850
+    },
+    {
+      "rank": 13,
+      "name": "サンプル 13",
+      "score": 770
+    },
+    {
+      "rank": 13,
+      "name": "サンプル 14",
+      "score": 770
+    },
+    {
+      "rank": 15,
+      "name": "サンプル 15",
+      "score": 690
+    }
+  ],
+  "latest": [
+    {
+      "rank": 15,
+      "game": "BB",
+      "name": "サンプル 15",
+      "score": 690,
+      "awardLabel": "LOW TON ×2"
+    },
+    {
+      "rank": 15,
+      "game": "CU",
+      "name": "サンプル 15",
+      "score": 335,
+      "awardLabel": "LOW TON ×2"
+    },
+    {
+      "rank": 13,
+      "game": "BB",
+      "name": "サンプル 14",
+      "score": 770,
+      "awardLabel": "LOW TON"
+    },
+    {
+      "rank": 13,
+      "game": "CU",
+      "name": "サンプル 14",
+      "score": 380,
+      "awardLabel": "LOW TON"
+    },
+    {
+      "rank": 13,
+      "game": "BB",
+      "name": "サンプル 13",
+      "score": 770,
+      "awardLabel": "HAT TRICK"
+    },
+    {
+      "rank": 13,
+      "game": "CU",
+      "name": "サンプル 13",
+      "score": 380,
+      "awardLabel": "HAT TRICK"
+    },
+    {
+      "rank": 11,
+      "game": "BB",
+      "name": "サンプル 12",
+      "score": 850,
+      "awardLabel": "LOW TON ×3"
+    },
+    {
+      "rank": 11,
+      "game": "CU",
+      "name": "サンプル 12",
+      "score": 425,
+      "awardLabel": "LOW TON ×3"
+    },
+    {
+      "rank": 11,
+      "game": "BB",
+      "name": "サンプル 11",
+      "score": 850,
+      "awardLabel": "LOW TON ×2"
+    },
+    {
+      "rank": 11,
+      "game": "CU",
+      "name": "サンプル 11",
+      "score": 425,
+      "awardLabel": "LOW TON ×2"
+    },
+    {
+      "rank": 9,
+      "game": "BB",
+      "name": "サンプル 10",
+      "score": 930,
+      "awardLabel": "LOW TON / HAT TRICK"
+    },
+    {
+      "rank": 9,
+      "game": "CU",
+      "name": "サンプル 10",
+      "score": 470,
+      "awardLabel": "LOW TON / HAT TRICK"
+    },
+    {
+      "rank": 9,
+      "game": "BB",
+      "name": "サンプル 09",
+      "score": 930,
+      "awardLabel": ""
+    },
+    {
+      "rank": 9,
+      "game": "CU",
+      "name": "サンプル 09",
+      "score": 470,
+      "awardLabel": ""
+    },
+    {
+      "rank": 7,
+      "game": "BB",
+      "name": "サンプル 08",
+      "score": 1010,
+      "awardLabel": "LOW TON ×3"
+    },
+    {
+      "rank": 7,
+      "game": "CU",
+      "name": "サンプル 08",
+      "score": 515,
+      "awardLabel": "LOW TON ×3"
+    },
+    {
+      "rank": 7,
+      "game": "BB",
+      "name": "サンプル 07",
+      "score": 1010,
+      "awardLabel": "LOW TON ×2 / HAT TRICK"
+    },
+    {
+      "rank": 7,
+      "game": "CU",
+      "name": "サンプル 07",
+      "score": 515,
+      "awardLabel": "LOW TON ×2 / HAT TRICK"
+    },
+    {
+      "rank": 5,
+      "game": "BB",
+      "name": "サンプル 06",
+      "score": 1090,
+      "awardLabel": "LOW TON"
+    },
+    {
+      "rank": 5,
+      "game": "CU",
+      "name": "サンプル 06",
+      "score": 560,
+      "awardLabel": "LOW TON"
+    }
+  ],
+  "lowTon": [
+    {
+      "rank": 1,
+      "name": "サンプル 04",
+      "count": 6,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 08",
+      "count": 6,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 12",
+      "count": 6,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 4,
+      "name": "サンプル 03",
+      "count": 4,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 4,
+      "name": "サンプル 07",
+      "count": 4,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 4,
+      "name": "サンプル 11",
+      "count": 4,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 4,
+      "name": "サンプル 15",
+      "count": 4,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 8,
+      "name": "サンプル 02",
+      "count": 2,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 8,
+      "name": "サンプル 06",
+      "count": 2,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 8,
+      "name": "サンプル 10",
+      "count": 2,
+      "award": "LOW TON"
+    },
+    {
+      "rank": 8,
+      "name": "サンプル 14",
+      "count": 2,
+      "award": "LOW TON"
+    }
+  ],
+  "otherAwards": [
+    {
+      "rank": 1,
+      "name": "サンプル 01",
+      "count": 2,
+      "award": "HAT TRICK"
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 04",
+      "count": 2,
+      "award": "HAT TRICK"
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 07",
+      "count": 2,
+      "award": "HAT TRICK"
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 10",
+      "count": 2,
+      "award": "HAT TRICK"
+    },
+    {
+      "rank": 1,
+      "name": "サンプル 13",
+      "count": 2,
+      "award": "HAT TRICK"
+    }
+  ]
+}

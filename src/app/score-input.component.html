@@ -1,0 +1,78 @@
+<div class="scoring-page" [class.big-bull-scoring]="rule === 'BB'">
+  <a href="/calculator" style="display:inline-block;padding:12px;color:inherit">スタッフ用 · pt計算へ</a>
+  <header class="scoring-header"><div><h1>ダーツ企画 <span class="title-accent">採点</span></h1><p>当たった場所をタップ · 3投 × 8ラウンド</p></div></header>
+  <section class="player-setup" *ngIf="!started" aria-labelledby="players-title">
+    <h2 id="players-title">プレイ設定</h2>
+    <p class="setup-label">ゲーム</p>
+  <div class="rule-picker" role="group" aria-label="ゲームのルール">
+    <button type="button" class="cu-rule" [class.selected]="rule === 'CU'" [attr.aria-pressed]="rule === 'CU'" [disabled]="hasThrows" (click)="setRule('CU')"><span class="rule-code">CU</span> カウントアップ</button>
+    <button type="button" class="bb-rule" [class.selected]="rule === 'BB'" [attr.aria-pressed]="rule === 'BB'" [disabled]="hasThrows" (click)="setRule('BB')"><span class="rule-code">BB</span> ビッグブル</button>
+  </div>
+    <p class="setup-label">人数</p>
+    <div class="player-options"><button type="button" *ngFor="let count of playerOptions" [class.selected]="selectedPlayerCount === count" [attr.aria-pressed]="selectedPlayerCount === count" (click)="selectedPlayerCount = count">{{ count }}<small>人</small></button></div>
+    <button class="setup-start next-round" type="button" (click)="startGame(selectedPlayerCount)">開始</button>
+  </section>
+  <ng-container *ngIf="started">
+  <p class="game-rule-label">{{ rule === 'CU' ? 'CU · カウントアップ' : 'BB · ビッグブル' }} · {{ playerCount }}人 <span class="compact-round">{{ roundIndex + 1 }} / {{ maxRounds }}ラウンド</span></p>
+  <section class="game-result" *ngIf="gameComplete" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+    <p class="result-eyebrow">ゲーム終了</p>
+    <h2 id="result-title">{{ rule === 'CU' ? 'カウントアップ' : 'ビッグブル' }}</h2>
+    <p class="result-caption">全員8ラウンド終了</p>
+    <div class="player-results"><section class="player-result" *ngFor="let player of results">
+      <h3>{{ player.rank }}位 · {{ player.name }}</h3><strong>{{ player.total }}<small>点</small></strong>
+      <div class="award-counts" *ngIf="rule === 'CU'"><div *ngFor="let award of player.awards" [class.earned]="award.count > 0"><span>{{ award.name }}</span><strong>{{ award.count }}<small>回</small></strong></div></div>
+    </section></div>
+    <div class="result-actions"><button class="next-round" type="button" (click)="newGame()">新しいゲーム</button><button type="button" (click)="undo()">最後の投を修正</button></div>
+  </section>
+  <ng-container *ngIf="!gameComplete">
+  <details class="rule-details"><summary>ルールを確認</summary><p class="rule-description">{{ rule === 'CU' ? '当たった場所の点数を加算。ブルは内側・外側とも50点。' : 'トリプルより内側は50点、中心のブルは70点。トリプルとその外側は通常の点数。' }}{{ hasThrows ? ' ルール変更はリセット後にできます。' : '' }}</p></details>
+  <div class="player-strip" aria-label="プレイヤー別合計点"><div *ngFor="let player of players; let index = index" [class.active-player]="index === playerIndex"><span>{{ player.name }}<small class="turn-marker" *ngIf="index === playerIndex">の番</small></span><strong>{{ player.total }}<small>点</small></strong></div></div>
+  <p class="player-turn" aria-live="polite">{{ playerName }} の番 <small>ラウンド {{ roundIndex + 1 }} / {{ maxRounds }}</small></p>
+  <div class="scoring-layout">
+    <section class="board-panel" aria-label="ダーツボード">
+      <div class="board-stage">
+      <svg [class.round-complete]="roundComplete" viewBox="-50 -50 600 600" aria-label="当たった場所を選ぶダーツボード">
+        <rect class="miss-area" x="-50" y="-50" width="600" height="600" rx="4" fill="#bcbcbc" role="button" [attr.tabindex]="roundComplete ? -1 : 0" [attr.aria-disabled]="roundComplete" aria-label="ボードの外側、はずれ0点" (click)="add('はずれ', 0)" (keydown.enter)="add('はずれ', 0)" (keydown.space)="$event.preventDefault(); add('はずれ', 0)"><title>ボードの外側：はずれ（0点）</title></rect>
+        <text class="miss-label" x="250" y="-25" text-anchor="middle" dominant-baseline="central">はずれ · 0点</text>
+        <text class="miss-label miss-hint" x="250" y="525" text-anchor="middle" dominant-baseline="central">この外側の余白をタップ</text>
+        <circle class="miss-area" cx="250" cy="250" r="249" (click)="add('はずれ', 0)" fill="#3435b3" />
+        <circle cx="250" cy="250" r="236" fill="#141517" (click)="add('はずれ', 0)" />
+        <path *ngFor="let segment of segments" [attr.d]="segment.path" [attr.fill]="segment.fill" role="button" [attr.tabindex]="roundComplete ? -1 : 0" [attr.aria-disabled]="roundComplete" [attr.aria-label]="segment.label + '、' + segment.score + '点'" (click)="add(segment.label, segment.score)" (keydown.enter)="add(segment.label, segment.score)" (keydown.space)="$event.preventDefault(); add(segment.label, segment.score)"><title>{{ segment.label }}：{{ segment.score }}点</title></path>
+        <text *ngFor="let number of numbers" [attr.x]="number.x" [attr.y]="number.y" text-anchor="middle" dominant-baseline="central">{{ number.value }}</text>
+        <circle class="bull" cx="250" cy="250" [attr.r]="rule === 'BB' ? 112 : 24" fill="#b92d3a" role="button" [attr.tabindex]="roundComplete ? -1 : 0" [attr.aria-disabled]="roundComplete" [attr.aria-label]="'外側のブル、' + bullScore + '点'" (click)="add('ブル（外側）', bullScore)" (keydown.enter)="add('ブル（外側）', bullScore)" (keydown.space)="$event.preventDefault(); add('ブル（外側）', bullScore)" />
+        <circle class="bull" cx="250" cy="250" r="11" fill="#202124" role="button" [attr.tabindex]="roundComplete ? -1 : 0" [attr.aria-disabled]="roundComplete" [attr.aria-label]="'中心のブル、' + centerBullScore + '点'" (click)="add('ブル（中心）', centerBullScore)" (keydown.enter)="add('ブル（中心）', centerBullScore)" (keydown.space)="$event.preventDefault(); add('ブル（中心）', centerBullScore)" />
+      </svg>
+      <ng-container *ngTemplateOutlet="awardCelebration"></ng-container>
+      </div>
+      <p class="board-help">外の細い輪は2倍 · 内の細い輪は3倍</p>
+
+    </section>
+    <section class="score-panel" aria-label="採点結果">
+      <div class="total" aria-live="polite" aria-atomic="true"><span>{{ playerName }} · {{ roundIndex + 1 }} / {{ maxRounds }} ラウンド</span><strong>{{ roundTotal(currentRound) }}<small>点</small></strong><p>{{ currentRound.length }} / 3投 入力済み · {{ playerName }} の合計 {{ total }}点</p><div class="current-throws" aria-label="このラウンドの3投"><span *ngFor="let slot of [0, 1, 2]" [class.filled]="currentRound[slot]" [attr.title]="currentRound[slot] ? currentRound[slot].label : '未入力'">{{ currentRound[slot] ? currentRound[slot].score : '—' }}</span></div></div>
+      <p class="last-hit" *ngIf="currentRound.length" aria-live="polite">{{ currentRound.length ? currentRound[currentRound.length - 1].label + ' → ' + currentRound[currentRound.length - 1].score + '点' : 'ボードを押すと、ここに点数が出ます' }}</p>
+      <div class="action-area">
+      <p class="round-message" *ngIf="roundComplete" role="status">{{ gameComplete ? 'ゲーム終了！ 最終スコアは ' + total + '点です。' : '3投の入力が終わりました。点数を確認して次へ進んでください。' }}</p>
+      <div class="controls"><button type="button" [disabled]="!hasThrows" (click)="undo()">1投戻す</button><button type="button" [disabled]="!hasThrows" (click)="reset()">リセット</button></div>
+      </div>
+      <section class="award-summary" *ngIf="rule === 'CU'" aria-label="アワード回数"><h2>{{ playerName }} · アワード</h2><div class="award-counts"><div *ngFor="let award of awardCounts" [class.earned]="award.count > 0"><span>{{ award.name }}</span><strong>{{ award.count }}<small>回</small></strong></div></div><p>3投で判定。同時成立時は特別なアワードを優先し、1ラウンドにつき1件を記録します。</p></section>
+      <div class="history"><h2>{{ playerName }} · ラウンド記録</h2><p *ngIf="!throws.length" class="empty">まだ記録はありません</p><ol><li *ngFor="let round of rounds; let index = index"><span class="round-name">R{{ index + 1 }}<small class="history-award" *ngIf="roundAward(round) as award">{{ award }}</small></span><div class="round-throws"><span *ngFor="let hit of round" [title]="hit.label">{{ hit.score }}</span></div><strong>{{ roundTotal(round) }}点</strong></li></ol></div>
+      <p class="note">採点専用です。ランキングには自動登録されません。画面を再読み込みすると記録は消えます。</p>
+    </section>
+  </div>
+  </ng-container>
+  </ng-container>
+</div>
+
+<ng-template #awardCelebration>
+  <div class="award-celebration" *ngIf="roundComplete" role="status" aria-live="polite" aria-atomic="true">
+    <span class="celebration-round">{{ playerName }} · 第{{ roundIndex + 1 }}ラウンド</span>
+    <span class="celebration-label">ラウンド得点</span>
+    <span class="celebration-score">{{ roundTotal(currentRound) }}<small>点</small></span>
+    <div class="celebration-throws" aria-label="3投の内訳"><span *ngFor="let hit of currentRound; let index = index"><small>{{ index + 1 }}投目</small><strong>{{ hit.score }}</strong></span></div>
+    <ng-container *ngIf="roundAward(currentRound) as award">
+      <strong class="celebration-title">{{ award }}</strong>
+    </ng-container>
+    <button class="next-round celebration-next" type="button" *ngIf="!gameComplete" (click)="nextRound()">{{ playerCount === 1 ? '次のラウンドへ' : '次の人へ · ' + nextPlayerName }} →</button>
+
+  </div>
+</ng-template>

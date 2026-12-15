@@ -1,0 +1,13 @@
+
+.players-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+.player-card { display:grid; grid-template-columns:150px minmax(150px,1fr) minmax(230px,1.25fr) minmax(210px,1fr); align-items:stretch; border-top:1px solid var(--line-strong); border-left:4px solid var(--accent); }
+.player-header { flex-direction:column; align-items:flex-start; justify-content:center; border-bottom:0; border-right:1px solid var(--line); gap:12px; }
+.player-input { align-content:center; }
+.award-input { padding:16px 14px; align-content:center; }
+fieldset { margin:0; }
+.result { border-top:0; border-left:1px solid var(--line-strong); display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-content:center; align-items:center; }
+.result-label { grid-column:1; } .prize-number { grid-column:2; grid-row:1 / 4; font-size:3.5rem; margin:0; } .prize-number small { font-size:1rem; }
+.points-total { grid-column:1; padding-bottom:4px; font-size:.8rem; } .result ul { grid-column:1; margin:0; } .result li { font-size:.7rem; padding:2px 0; } .empty { grid-column:1; text-align:left; }
+.lottery-result { grid-column:1; margin:2px 0; padding:5px 7px; }
+
+.calculator .points-total b { color:#19617e; background:#e3f2f8; border-radius:3px; padding:2px 5px; } .calculator fieldset span, .calculator .result li b { color:#19617e; } .calculator .prize-number { color:var(--line-strong); }
